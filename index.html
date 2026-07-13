@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Breach</title>
+<style>
+    * { margin: 0; padding: 0; }
+    body {
+        background: #000;
+        color: #00ff00;
+        font-family: "Consolas", "Courier New", monospace;
+        padding: 20px;
+        font-size: 14px;
+        overflow: hidden;
+    }
+    #matrix {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        opacity: 0.1;
+        z-index: -1;
+    }
+    #terminal {
+        white-space: pre-wrap;
+        line-height: 1.6;
+    }
+   .red { color: #ff0000; }
+   .yellow { color: #ffff00; }
+   .cursor {
+        display: inline-block;
+        width: 8px; height: 16px;
+        background: #00ff00;
+        animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div id="terminal"></div><span class="cursor"></span>
+
+<script>
+// Efek Matrix background
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const chars = "01アイウエオカキクケコ";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#0f0';
+    ctx.font = fontSize + 'px monospace';
+    drops.forEach((y, i) => {
+        const text = chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text, i*fontSize, y*fontSize);
+        if(y*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    });
+}
+setInterval(drawMatrix, 50);
+
+// Simulasi terminal
+const logs = [
+    "[INIT] Booting HackOS v13.7...",
+    "[OK] Kernel loaded",
+    "[SCAN] Target: 192.168.43.254",
+    "[YELLOW] Bypassing Firewall... Level 1 [OK]",
+    "[YELLOW] Bypassing Firewall... Level 2 [OK]",
+    "[YELLOW] Bypassing Firewall... Level 3 [OK]",
+    "[OK] Port 22 SSH: OPEN",
+    "[OK] Port 80 HTTP: OPEN",
+    "[OK] Port 443 HTTPS: OPEN",
+    "[RUN] Bruteforce attack started...",
+    "Trying password: admin... [FAIL]",
+    "Trying password: 123456... [FAIL]",
+    "Trying password: password... [SUCCESS]",
+    "[RED] ACCESS GRANTED TO ROOT",
+    "[RUN] Dumping database...",
+    "users.sql - 24%",
+    "users.sql - 67%",
+    "users.sql - 100% [DONE]",
+    "photos.zip - 15%",
+    "photos.zip - 88%",
+    "photos.zip - 100% [DONE]",
+    "[RUN] Installing backdoor...",
+    "[OK] Backdoor installed at /system/bin/svchost",
+    "[RUN] Clearing logs...",
+    "[OK] Connection stable. Ping: 12ms",
+    "[RED] WARNING: Target detected intrusion",
+    "[RUN] Deploying counter-measures...",
+    "[OK] IP Spoofed. Trace blocked.",
+    "",
+    "=== MISSION COMPLETE ===",
+    "Data exfiltrated: 2.4GB",
+    "Time elapsed: 03:14",
+    "",
+    "[SYSTEM] <span class='red'>INI HANYA SIMULASI - TIDAK ADA YANG DIHACK</span>"
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function type() {
+    if(i < logs.length) {
+        terminal.innerHTML += logs[i] + "\n";
+        window.scrollTo(0, document.body.scrollHeight);
+        i++;
+        setTimeout(type, 300 + Math.random() * 500);
+    }
+}
+setTimeout(type, 1500);
+</script>
+</body>
+</html>
